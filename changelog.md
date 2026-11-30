@@ -1,3 +1,10 @@
+# 2026-11-30
+## UPDATED
+### Transactions
+- Incremented Transactions YAML file version to 1.8.
+- Added new ENUMS to fields: status, type, payment_method.apm.provider, payment_method.apm.payment_code_initiator.
+- Added new fields: transaction_link_reference.
+
 # 2026-11-26
 ## UPDATED
 ### Verifications
