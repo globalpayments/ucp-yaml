@@ -1,3 +1,31 @@
+# 2026-12-02
+## ADDED
+### Verifications
+- Incremented Verifications YAML file version to 1.1.
+- Added new request/response fields: account_id, capture_mode, storage_mode, type, funding, 
+- Added new payment_method.card fields: funding, pin_block, cryptogram, decryption_required, brand_reference, eci, network_token, network_token_expiry_month, network_token_expiry_year, masked_network_token_last4.
+- Added new payment_method fields:  account_id, encryption.type.
+- Added new request objects: payment_method.card.network_token, payer, device, initiator
+- Added new payment_method.bank_transfer fields: account_number, account_type, check_reference, verification_level, bank.code, bank.name.
+- Added new payer object fields: first_name, last_name, name, reference, email, landline_phone, mobile_phone, homephone.country_code, home_phone.subscriber_number, date_of_birth, billing_address, billing_address.line_1, billing_address.line_2, billing_address.line_3, billing_address.city, billing_address.state, billing_address.postal_code, billing_address.country
+- Added new device object fields: type, reference, capabilities.entry_modes, capabilities.payer_verifications, capabilities.mobile, capabilities.enabled_response, capabilities.authorization_modes, capabilities.attendance_modes, capabilities.fraud, capabilities., capabilities.display_line_count, capabilities.location, capabilities.output, capabilities.card_capture, capabilities.max_pin_count, capabilities.card_update.
+- Added new request/response examples: Perform a Balance Inquiry - Prepaid Card, Verify a Card with Encrypted card details, Perform ACH verification to validate bank account details.
+
+### Transactions
+- Added field payment_method.card.transaction_link_reference
+- Added object additional_merchant_details and fields: address.line_1, business_phone, inquiry_phone, url
+
+
+# 2026-12-02
+## UPDATED
+### Verifications
+- Updated payment_method as mandatory
+- Updated currency list
+- Updated descriptions/formatting for entry_mode, fingerprint_mode, encryption.method, encryption.version, encryption.info, authentication.three_ds.eci, payment_method.card.number, payment_method.card.cvv and payment_method.card.cvv_indicator. 
+
+### Transactions
+- Updated ENUM for status (both field and filters), type(both field and filters), payment_method.apm.provider, payment_method.apm.payment_code_initiator, 
+
 # 2026-09-09
 ## UPDATED
 ### Links
