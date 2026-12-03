@@ -1,3 +1,8 @@
+# 2026-12-03
+## UPDATED
+### Verifications
+- Updated fields description and formatting: payer.home_phone.country_code, payer.work_phone.country_code, payer.landline_phone, payer.mobile_phone‎
+
 # 2026-12-02
 ## ADDED
 ### Verifications
