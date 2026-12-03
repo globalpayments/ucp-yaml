@@ -1,6 +1,7 @@
 # 2026-12-03
 ## UPDATED
 ### Verifications
+- Incremented Verifications YAML file version to 1.2.
 - Updated fields description and formatting: payer.home_phone.country_code, payer.work_phone.country_code, payer.landline_phone, payer.mobile_phone‎
 
 # 2026-12-02
