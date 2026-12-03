@@ -7,7 +7,7 @@ info:
     name: API Integrations
     url: 'https://developer.globalpay.com/?gp-api=true'
     email: api.integrations@globalpay.com
-  x-gp-yaml-file-version: 1.1
+  x-gp-yaml-file-version: 1.2
 servers:
   - url: 'https://apis.sandbox.globalpay.com/ucp'
     description: Sandbox Environment
@@ -236,7 +236,6 @@ components:
         type: string
         default: Bearer G3FA4TuYGCBiCWs4YpzrALGCYXZJ  #Hard Coded for Testing. Don’t submit any personally identifiable information (PII) in requests made with this key.
         example: Bearer G3FA4TuYGCBiCWs4YpzrALGCYXZJ
-
     X-GP-Idempotency:
       name: X-GP-Idempotency
       in: header
@@ -464,8 +463,8 @@ components:
               $ref: '#/components/schemas/reference_VERIFICATIONS.payer.reference'
             email:
               $ref: '#/components/schemas/email_VERIFICATIONS.payer.email'
-            'landline_phone ':
-              $ref: '#/components/schemas/landline_phone%20_VERIFICATIONS.payer.landline_phone%20'
+            landline_phone:
+              $ref: '#/components/schemas/landline_phone_VERIFICATIONS.payer.landline_phone'
             mobile_phone:
               $ref: '#/components/schemas/mobile_phone_VERIFICATIONS.payer.mobile_phone'
             home_phone:
@@ -500,7 +499,7 @@ components:
                 postal_code:
                   $ref: '#/components/schemas/postal_code_VERIFICATIONS.payer.billing_address.postal_code'
                 country:
-                  $ref: '#/components/schemas/country_code_VERIFICATIONS.payer.home_phone.country_code'
+                  $ref: '#/components/schemas/country_VERIFICATIONS.payer.billing_address.country'
         device:
           type: object
           properties:
@@ -1130,20 +1129,23 @@ components:
       minLength: 1
       maxLength: 50
       example: abc@globalpayments.com
-    'landline_phone _VERIFICATIONS.payer.landline_phone ':
+    landline_phone_VERIFICATIONS.payer.landline_phone:
       type: string
       description: The landline phone number.
-      example: 1234567890
+      example: '1234567890'
     mobile_phone_VERIFICATIONS.payer.mobile_phone:
       type: string
       description: The mobile phone number.
-      example: '1234567890'
     country_code_VERIFICATIONS.payer.home_phone.country_code:
       type: string
-      description: The country in ISO-3166-1(alpha-2 code) format.
+      description: |
+        The country code that is used when dialling the phone number from another country.
+        For example
+        for USA or Canada it would be +1
+        for England it would be +44
+        for Germany it would be +49
       minLength: 1
-      maxLength: 255
-      example: US
+      maxLength: 50
     subscriber_number_VERIFICATIONS.payer.home_phone.subscriber_number:
       type: string
       description: The phone number.
@@ -1186,6 +1188,12 @@ components:
       minLength: 1
       maxLength: 255
       example: '90210'
+    country_VERIFICATIONS.payer.billing_address.country:
+      type: string
+      description: The country in ISO-3166-1(alpha-2 code) format.
+      minLength: 1
+      maxLength: 255
+      example: US
     type_VERIFICATIONS.device.type:
       type: string
       enum:
