@@ -1,3 +1,14 @@
+# 2026-12-07
+## UPDATED
+### Verifications
+- Incremented Verifications YAML file version to 1.2.
+- Updated field: landline_phone
+
+## REMOVED
+### Verifications
+- Removed fields: payer.home_phone, payer.work_phone
+
+
 # 2026-12-02
 ## ADDED
 ### Verifications
